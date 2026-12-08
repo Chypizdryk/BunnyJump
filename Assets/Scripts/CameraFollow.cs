@@ -1,16 +1,17 @@
 using UnityEngine;
 
-public class CameraFollow : MonoBehaviour
+public class CameraFollow : MonoBehaviour 
 {
     public Transform target;
-    [SerializeField] float smooth = 8f;
+    public float smooth = 8f;
     float fixedX;
 
     void Start() => fixedX = transform.position.x;
 
     void LateUpdate()
     {
-        if (target == null) return;
+        if (target == null)
+            return;
 
         float y = transform.position.y;
         if (target.position.y > y)

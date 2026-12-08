@@ -7,6 +7,8 @@ public class PlayerMovement : NetworkBehaviour
 {
     public float moveSpeed = 5f;
     public float jumpForce = 8f;
+    public float MinX = -1f;
+    public float MaxX = 1f;
     private Rigidbody2D rb;
     private float horizontalInput;
     private float lastSentInput = 0f;
@@ -75,6 +77,17 @@ public class PlayerMovement : NetworkBehaviour
             horizontalInput * moveSpeed,
             rb.linearVelocity.y
         );
+
+        float vx = horizontalInput * moveSpeed;
+        Vector2 pos = rb.position;
+
+        if ((pos.x <= MinX && vx < 0f) || (pos.x >= MaxX && vx > 0f))
+            vx = 0f;
+
+        rb.linearVelocity = new Vector2(vx, rb.linearVelocity.y);
+        
+        if (pos.x < MinX || pos.x > MaxX)
+            rb.position = new Vector2(Mathf.Clamp(pos.x, MinX, MaxX), pos.y);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
