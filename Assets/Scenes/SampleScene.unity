@@ -588,9 +588,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b0580601757e9041ababd801a372fc4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  _componentIndexCache: 255
-  _addedNetworkObject: {fileID: 0}
-  _networkObjectCache: {fileID: 0}
   target: {fileID: 2087688029036349419, guid: 7fe568bea6d941e4bbec6056571aee27, type: 3}
   smooth: 8
 --- !u!1 &551006503
@@ -970,6 +967,9 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: 1075418516}
   _networkObjectCache: {fileID: 0}
   platformPrefab: {fileID: 8082803755900489780, guid: 54463654316311d4e8abb7eb08d2c6f1, type: 3}
+  smallPlatformPrefab: {fileID: 1973697226778155680, guid: 63ce430d46e93f3438dce23124ed7e01, type: 3}
+  breakablePlatformPrefab: {fileID: -2843391607084020753, guid: 9efd64e64f8393e41adf9e53cae99c9c, type: 3}
+  finishPrefab: {fileID: 354724842251292430, guid: af0c1d42ef7a68f479c5375f95a67a5e, type: 3}
   platformCount: 80
   startY: -3
   xRange: 4

@@ -19,7 +19,7 @@ GameObject:
   - component: {fileID: -4085556339830371454}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -243,7 +243,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584048767849558316
+  _initializedTimestamp: -8584047951863956392
 --- !u!114 &5704963862455709265
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -306,7 +306,8 @@ MonoBehaviour:
   _componentIndexCache: 1
   _addedNetworkObject: {fileID: -1861873526770048623}
   _networkObjectCache: {fileID: -1861873526770048623}
-  moveSpeed: 5
+  FallDistance: 5
+  moveSpeed: 5.2
   jumpForce: 8.2
   MinX: -4.3
   MaxX: 4.3
