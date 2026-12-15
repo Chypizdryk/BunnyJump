@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class BreakablePlatform : NetworkBehaviour
 {
-    [SerializeField] float breakDelay = 0.1f;
+    [SerializeField] float breakDelay = 0.16f;
     bool breaking;
 
     void OnCollisionEnter2D(Collision2D collision)
@@ -23,6 +23,7 @@ public class BreakablePlatform : NetworkBehaviour
 
     void DoDespawn()
     {
-        if (IsServerInitialized) Despawn();
+        if (IsServerInitialized)
+            Despawn();
     }
 }

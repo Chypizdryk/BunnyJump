@@ -9,8 +9,8 @@ public class PlayerMovement : NetworkBehaviour
     private Vector2 lastPosition;
     private float highestY;
     
-    public float moveSpeed = 5f;
-    public float jumpForce = 8f;
+    public float moveSpeed = 5.6f;
+    public float jumpForce = 10f;
     public float MinX = -1f;
     public float MaxX = 1f;
     private Rigidbody2D rb;
@@ -80,6 +80,13 @@ public class PlayerMovement : NetworkBehaviour
     {
         if (!IsServerInitialized)
             return;
+        
+        if (RoundManager.Instance != null && RoundManager.Instance.RoundOver.Value)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.gravityScale = 0f;
+            return;
+        }
 
         rb.linearVelocity = new Vector2(
             horizontalInput * moveSpeed,
@@ -101,7 +108,14 @@ public class PlayerMovement : NetworkBehaviour
             highestY = transform.position.y;
 
         if (transform.position.y < highestY - FallDistance)
+        {
+            PlayerGold gold = GetComponent<PlayerGold>();
+            if (gold != null)
+                gold.AddGold(10);
+            
             Respawn();
+        }
+           
     }
 
     private void Respawn()
@@ -124,7 +138,7 @@ public class PlayerMovement : NetworkBehaviour
             if (contact.normal.y > 0.5f && rb.linearVelocity.y <= 0.1f)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-                lastPosition = new Vector2(collision.transform.position.x, collision.transform.position.y + 6f);
+                lastPosition = new Vector2(collision.transform.position.x, collision.transform.position.y + 8f);
 
                 break;
             }

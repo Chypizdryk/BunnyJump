@@ -130,7 +130,7 @@ MonoBehaviour:
   _componentIndexCache: 0
   _addedNetworkObject: {fileID: -2843391607084020753}
   _networkObjectCache: {fileID: -2843391607084020753}
-  breakDelay: 0.15
+  breakDelay: 0.16
 --- !u!114 &-4362046831361688582
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -236,7 +236,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 1
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584047990017729200
+  _initializedTimestamp: -8584042723805591531
 --- !u!70 &9039211782755187189
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

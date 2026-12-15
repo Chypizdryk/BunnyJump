@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 5704963862455709265}
   - component: {fileID: -7416769905569112136}
   - component: {fileID: -4085556339830371454}
+  - component: {fileID: -950531570780283033}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -114,7 +115,7 @@ Rigidbody2D:
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 216a74d6111fad24c8389b5b74e43a7c, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -233,6 +234,7 @@ MonoBehaviour:
   - {fileID: 5704963862455709265}
   - {fileID: -7416769905569112136}
   - {fileID: -4085556339830371454}
+  - {fileID: -950531570780283033}
   InitializedParentNetworkBehaviour: {fileID: 0}
   InitializedNestedNetworkObjects: []
   RuntimeParentNetworkBehaviour: {fileID: 0}
@@ -243,7 +245,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584047951863956392
+  _initializedTimestamp: -8584042715891004544
 --- !u!114 &5704963862455709265
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -307,8 +309,8 @@ MonoBehaviour:
   _addedNetworkObject: {fileID: -1861873526770048623}
   _networkObjectCache: {fileID: -1861873526770048623}
   FallDistance: 5
-  moveSpeed: 5.2
-  jumpForce: 8.2
+  moveSpeed: 5.6
+  jumpForce: 10
   MinX: -4.3
   MaxX: 4.3
 --- !u!114 &-4085556339830371454
@@ -333,3 +335,18 @@ MonoBehaviour:
   _interpolation: 2
   _clientAuthoritative: 1
   _sendToOwner: 0
+--- !u!114 &-950531570780283033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8875502702582254330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 277fea38c9c0f8149835183204ceba07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerGold
+  _componentIndexCache: 3
+  _addedNetworkObject: {fileID: -1861873526770048623}
+  _networkObjectCache: {fileID: -1861873526770048623}

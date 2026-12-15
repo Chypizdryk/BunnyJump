@@ -9,9 +9,12 @@ public class PlatformGenerator : NetworkBehaviour
     [SerializeField] NetworkObject breakablePlatformPrefab;
     [SerializeField] GameObject finishPrefab;
     
-    [SerializeField] int platformCount = 80;
+    [SerializeField] int platformCount = 180;
     [SerializeField] float startY = -4f;
     [SerializeField] float xRange = 4f;
+    
+    [SerializeField] NetworkObject coinPrefab;
+    [SerializeField] float coinChance = 0.5f; 
     
     [SerializeField] float gapMinEasy = 1.0f;
     [SerializeField] float gapMaxEasy = 1.8f;
@@ -84,6 +87,9 @@ public class PlatformGenerator : NetworkBehaviour
                 Instantiate(smallPlatformPrefab, pos, Quaternion.identity, transform);
             else
                 Instantiate(platformPrefab, pos, Quaternion.identity, transform);
+            
+            if (i > 0 && Random.value < coinChance)
+                SpawnNet(coinPrefab, new Vector3(x, y + 0.55f, 0f));
         }
 
         FinishY = y + gapMinHard;

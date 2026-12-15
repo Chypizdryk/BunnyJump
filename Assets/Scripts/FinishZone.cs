@@ -3,21 +3,15 @@ using UnityEngine;
 
 public class FinishZone : MonoBehaviour
 {
-    private bool someoneFinished = false;
-
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!InstanceFinder.IsServerStarted)
-            return;
+        if (!InstanceFinder.IsServerStarted) return; 
+        if (!other.CompareTag("Player")) return;
 
-        if (!other.CompareTag("Player"))
-            return;
+        PlayerGold gold = other.GetComponent<PlayerGold>();
+        if (gold == null) return;
 
-        if (someoneFinished)
-            return;
-
-        someoneFinished = true;
-        
-        Debug.Log("Finished player");
+        if (RoundManager.Instance != null)
+            RoundManager.Instance.PlayerFinished(gold);
     }
 }
