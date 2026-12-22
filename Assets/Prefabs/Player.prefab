@@ -245,7 +245,7 @@ MonoBehaviour:
   _initializeOrder: 0
   _preventDespawnOnDisconnect: 0
   _defaultDespawnType: 0
-  _initializedTimestamp: -8584042715891004544
+  _initializedTimestamp: -8584041031992281891
 --- !u!114 &5704963862455709265
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -308,9 +308,10 @@ MonoBehaviour:
   _componentIndexCache: 1
   _addedNetworkObject: {fileID: -1861873526770048623}
   _networkObjectCache: {fileID: -1861873526770048623}
+  finished: 0
   FallDistance: 5
   moveSpeed: 5.6
-  jumpForce: 10
+  jumpForce: 9.45
   MinX: -4.3
   MaxX: 4.3
 --- !u!114 &-4085556339830371454

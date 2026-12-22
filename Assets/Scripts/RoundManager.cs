@@ -31,10 +31,17 @@ public class RoundManager : NetworkBehaviour
     [Server]
     public void PlayerFinished(PlayerGold player)
     {
-        if (RoundOver.Value) return;
+        PlayerMovement movement = player.GetComponent<PlayerMovement>();
+        if (movement != null)
+            movement.finished = true;
+        
+        if (RoundOver.Value) 
+            return;
 
         int id = player.OwnerId;
-        if (finishedIds.Contains(id)) return; 
+        if (finishedIds.Contains(id)) 
+            return; 
+        
         finishedIds.Add(id);
 
         if (finishedIds.Count == 1)

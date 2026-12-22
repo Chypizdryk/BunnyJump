@@ -5,12 +5,14 @@ using FishNet.Object;
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMovement : NetworkBehaviour
 {
+    [HideInInspector] public bool finished;
+    
     public float FallDistance = 4f;
     private Vector2 lastPosition;
     private float highestY;
     
     public float moveSpeed = 5.6f;
-    public float jumpForce = 10f;
+    public float jumpForce = 9.45f;
     public float MinX = -1f;
     public float MaxX = 1f;
     private Rigidbody2D rb;
@@ -78,6 +80,17 @@ public class PlayerMovement : NetworkBehaviour
 
     private void FixedUpdate()
     {
+        if (!IsServerInitialized) return;
+
+        bool roundOver = RoundManager.Instance != null && RoundManager.Instance.RoundOver.Value;
+        
+        if (finished || roundOver)
+        {
+            rb.linearVelocity = Vector2.zero;
+            rb.gravityScale = 0f;
+            return;
+        }
+        
         if (!IsServerInitialized)
             return;
         
@@ -111,7 +124,7 @@ public class PlayerMovement : NetworkBehaviour
         {
             PlayerGold gold = GetComponent<PlayerGold>();
             if (gold != null)
-                gold.AddGold(10);
+                gold.AddGold(-10);
             
             Respawn();
         }
@@ -138,7 +151,7 @@ public class PlayerMovement : NetworkBehaviour
             if (contact.normal.y > 0.5f && rb.linearVelocity.y <= 0.1f)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
-                lastPosition = new Vector2(collision.transform.position.x, collision.transform.position.y + 8f);
+                lastPosition = new Vector2(collision.transform.position.x, collision.transform.position.y + 7.5f);
 
                 break;
             }
